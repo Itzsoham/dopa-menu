@@ -1,0 +1,2 @@
+import{NextResponse}from"next/server";import{checkPassword,makeSession,cookieOptions}from"@/lib/notion";
+export const runtime="nodejs";export async function POST(req){const{password}=await req.json();if(!checkPassword(password))return NextResponse.json({error:"That password does not match."},{status:401});const response=NextResponse.json({ok:true});response.cookies.set("dopa_session",makeSession(),cookieOptions());return response}
